@@ -12,8 +12,10 @@ import (
 	"fyne.io/fyne/v2/widget"
 )
 
+var a fyne.App
+
 func main() {
-	a := app.New()
+	a = app.New()
 	w := a.NewWindow("Base64 Encoder / Decoder")
 	w.SetContent(makeUI(w))
 	w.Resize(fyne.NewSize(w.Canvas().Size().Width, 650))
@@ -21,7 +23,7 @@ func main() {
 }
 
 func makeUI(w fyne.Window) fyne.CanvasObject {
-	header := canvas.NewText("Base64 Encoder / Decoder", theme.PrimaryColor())
+	header := canvas.NewText("Base64 Encoder / Decoder", theme.Color(theme.ColorNamePrimary))
 	header.TextSize = 42
 	header.Alignment = fyne.TextAlignCenter
 
@@ -40,7 +42,7 @@ func makeUI(w fyne.Window) fyne.CanvasObject {
 
 	encode := widget.NewButtonWithIcon("Encode", theme.MediaSkipNextIcon(), func() {
 		if input.Text == "" {
-			input.Text = w.Clipboard().Content()
+			input.Text = a.Clipboard().Content()
 			input.Refresh()
 		}
 		out := base64.StdEncoding.EncodeToString([]byte(input.Text))
@@ -59,7 +61,7 @@ func makeUI(w fyne.Window) fyne.CanvasObject {
 
 	decode := widget.NewButtonWithIcon("Decode", theme.MediaSkipPreviousIcon(), func() {
 		if input.Text == "" {
-			input.Text = w.Clipboard().Content()
+			input.Text = a.Clipboard().Content()
 			input.Refresh()
 		}
 		out, err := base64.StdEncoding.DecodeString(input.Text)
@@ -74,7 +76,7 @@ func makeUI(w fyne.Window) fyne.CanvasObject {
 	decode.Importance = widget.HighImportance
 
 	copy := widget.NewButtonWithIcon("Cut Result", theme.ContentCutIcon(), func() {
-		clipboard := w.Clipboard()
+		clipboard := a.Clipboard()
 		clipboard.SetContent(output.Text)
 		output.Text = ""
 		output.Refresh()
